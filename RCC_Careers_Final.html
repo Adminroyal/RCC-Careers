@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Join the Team — Royal Crown Cleaners</title>
+<meta name="description" content="Join Royal Crown Cleaners. Flexible hours, consistent pay, a team that appreciates you. Apply now.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* ════════════════════════════════
+   TOKENS & RESET
+════════════════════════════════ */
+:root {
+  --navy:       #0D1F3C;
+  --navy-deep:  #091628;
+  --navy-mid:   #162848;
+  --gold:       #C9A84C;
+  --gold-dim:   rgba(201,168,76,0.15);
+  --gold-line:  rgba(201,168,76,0.3);
+  --gold-light: #F5E6C8;
+  --white:      #FFFFFF;
+  --off-white:  #FAF8F3;
+  --text-muted: rgba(255,255,255,0.55);
+  --text-dim:   rgba(255,255,255,0.32);
+  --border:     rgba(255,255,255,0.08);
+  --border-gold:rgba(201,168,76,0.25);
+  --radius:     8px;
+  --shadow:     0 24px 64px rgba(0,0,0,0.4);
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; font-size:16px; }
+body {
+  font-family:'DM Sans',sans-serif;
+  background:var(--navy-deep);
+  color:var(--white);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+img { display:block; max-width:100%; }
+button, select, input, textarea { font-family:inherit; }
+
+/* ════════════════════════════════
+   SCREENS
+════════════════════════════════ */
+.screen { display:none; }
+.screen.active { display:block; }
+
+/* ════════════════════════════════
+   SHARED COMPONENTS
+════════════════════════════════ */
+.container { max-width:1100px; margin:0 auto; padding:0 24px; }
+.container--narrow { max-width:700px; margin:0 auto; padding:0 24px; }
+
+/* Gold ornamental divider */
+.ornament {
+  display:flex; align-items:center; gap:16px;
+  margin:0 auto; width:fit-content;
+}
+.ornament-line { width:60px; height:1px; background:linear-gradient(90deg,transparent,var(--gold)); }
+.ornament-line.r { background:linear-gradient(90deg,var(--gold),transparent); }
+.ornament-diamond { width:8px; height:8px; background:var(--gold); transform:rotate(45deg); }
+
+/* Section label */
+.sec-label {
+  font-size:10px; font-weight:700; letter-spacing:0.25em;
+  text-transform:uppercase; color:var(--gold);
+}
+
+/* ════════════════════════════════
+   SITE NAV
+════════════════════════════════ */
+.site-nav {
+  position:sticky; top:0; z-index:50;
+  background:rgba(9,22,40,0.92);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  padding:0 24px;
+}
+.nav-inner {
+  max-width:1100px; margin:0 auto;
+  height:64px; display:flex; align-items:center; justify-content:space-between;
+}
+.nav-brand { display:flex; align-items:center; gap:10px; text-decoration:none; }
+.nav-crown { font-size:22px; }
+.nav-name {
+  font-family:'Cormorant Garamond',serif;
+  font-size:18px; font-weight:700; color:var(--gold); letter-spacing:0.03em;
+}
+.nav-link {
+  font-size:13px; font-weight:500; color:var(--text-muted);
+  text-decoration:none; transition:color 0.2s;
+}
+.nav-link:hover { color:var(--white); }
+.nav-cta {
+  background:var(--gold); color:var(--navy);
+  font-size:12px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase;
+  padding:9px 22px; border-radius:3px; border:none; cursor:pointer;
+  transition:all 0.2s; text-decoration:none; display:inline-block;
+}
+.nav-cta:hover { background:var(--gold-light); }
+
+/* ════════════════════════════════
+   SCREEN 1 — JOB LANDING PAGE
+════════════════════════════════ */
+#s-landing { background:var(--navy-deep); }
+
+/* Hero */
+.hero {
+  min-height:92vh; display:flex; flex-direction:column; justify-content:center;
+  position:relative; overflow:hidden; padding:80px 24px;
+}
+.hero-bg {
+  position:absolute; inset:0; pointer-events:none;
+  background:
+    radial-gradient(ellipse 80% 60% at 10% 0%, rgba(201,168,76,0.10) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 80% at 90% 100%, rgba(201,168,76,0.07) 0%, transparent 60%);
+}
+.hero-grid {
+  position:absolute; inset:0; pointer-events:none;
+  background-image:
+    linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+  background-size:80px 80px;
+  mask-image:radial-gradient(ellipse at center, black 30%, transparent 80%);
+}
+.hero-inner { position:relative; z-index:2; max-width:900px; margin:0 auto; text-align:center; }
+.hero-pill {
+  display:inline-flex; align-items:center; gap:8px;
+  background:var(--gold-dim); border:1px solid var(--border-gold);
+  border-radius:100px; padding:8px 20px; margin-bottom:36px;
+  font-size:11px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold);
+}
+.hero-pill-dot { width:6px; height:6px; border-radius:50%; background:var(--gold); animation:blink 2s ease-in-out infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+.hero-h1 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(40px,7vw,76px);
+  font-weight:700; line-height:1.06; letter-spacing:-0.02em;
+  color:var(--white); margin-bottom:10px;
+}
+.hero-h1 em { color:var(--gold); font-style:italic; }
+.hero-h2 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(22px,3.5vw,36px);
+  font-weight:400; font-style:italic; color:var(--text-muted);
+  margin-bottom:32px; line-height:1.3;
+}
+.hero-p {
+  font-size:clamp(15px,2vw,18px); color:var(--text-muted);
+  line-height:1.75; max-width:580px; margin:0 auto 48px;
+}
+.hero-actions { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+.btn-primary {
+  display:inline-flex; align-items:center; gap:10px;
+  background:var(--gold); color:var(--navy);
+  font-size:14px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase;
+  padding:16px 40px; border-radius:3px; border:none; cursor:pointer;
+  transition:all 0.25s; box-shadow:0 8px 40px rgba(201,168,76,0.3);
+  text-decoration:none;
+}
+.btn-primary:hover { background:var(--gold-light); transform:translateY(-2px); box-shadow:0 14px 50px rgba(201,168,76,0.4); }
+.btn-primary svg { transition:transform 0.2s; }
+.btn-primary:hover svg { transform:translateX(4px); }
+.btn-ghost {
+  display:inline-flex; align-items:center; gap:8px;
+  background:transparent; color:var(--text-muted);
+  font-size:14px; font-weight:500;
+  padding:16px 28px; border-radius:3px;
+  border:1px solid var(--border); cursor:pointer; transition:all 0.2s;
+  text-decoration:none;
+}
+.btn-ghost:hover { border-color:var(--gold-line); color:var(--white); }
+
+/* Trust strip */
+.trust-strip {
+  border-top:1px solid var(--border); border-bottom:1px solid var(--border);
+  background:rgba(255,255,255,0.02); padding:28px 24px;
+}
+.trust-inner {
+  max-width:1100px; margin:0 auto;
+  display:flex; align-items:center; justify-content:center;
+  gap:0; flex-wrap:wrap;
+}
+.trust-item {
+  display:flex; align-items:center; gap:10px; padding:10px 32px;
+  border-right:1px solid var(--border);
+}
+.trust-item:last-child { border-right:none; }
+.trust-icon { font-size:18px; }
+.trust-text { font-size:13px; font-weight:600; color:rgba(255,255,255,0.7); }
+@media(max-width:600px){
+  .trust-item { border-right:none; border-bottom:1px solid var(--border); width:100%; justify-content:center; }
+  .trust-item:last-child { border-bottom:none; }
+}
+
+/* Hook section */
+.hooks-section { padding:96px 24px; }
+.hooks-header { text-align:center; margin-bottom:56px; }
+.hooks-header .sec-label { display:block; margin-bottom:16px; }
+.hooks-title {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(32px,4vw,52px); font-weight:700; color:var(--white);
+  line-height:1.1; margin-bottom:16px;
+}
+.hooks-title em { color:var(--gold); font-style:italic; }
+.hooks-sub { font-size:16px; color:var(--text-muted); max-width:480px; margin:0 auto; line-height:1.7; }
+
+.hooks-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; }
+@media(max-width:768px){ .hooks-grid { grid-template-columns:1fr; } }
+
+.hook-card {
+  background:var(--navy-mid); padding:40px 36px;
+  transition:background 0.3s; cursor:default;
+  border:1px solid var(--border);
+  position:relative; overflow:hidden;
+}
+.hook-card::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  opacity:0; transition:opacity 0.3s;
+}
+.hook-card:hover { background:#1a3358; }
+.hook-card:hover::before { opacity:1; }
+.hook-num {
+  font-family:'Cormorant Garamond',serif;
+  font-size:52px; font-weight:300; color:var(--border-gold);
+  line-height:1; margin-bottom:20px;
+}
+.hook-icon { font-size:32px; margin-bottom:16px; }
+.hook-q {
+  font-family:'Cormorant Garamond',serif;
+  font-size:22px; font-weight:600; color:var(--white);
+  line-height:1.3; margin-bottom:12px; font-style:italic;
+}
+.hook-a { font-size:14px; color:var(--text-muted); line-height:1.7; }
+
+/* What we offer */
+.offer-section {
+  padding:96px 24px;
+  background:linear-gradient(180deg, var(--navy-mid) 0%, var(--navy-deep) 100%);
+}
+.offer-grid { display:grid; grid-template-columns:1fr 1fr; gap:1px; margin-top:56px; }
+@media(max-width:640px){ .offer-grid { grid-template-columns:1fr; } }
+.offer-item {
+  display:flex; gap:20px; align-items:flex-start;
+  padding:28px 32px; background:var(--navy-mid);
+  border:1px solid var(--border); transition:border-color 0.25s;
+}
+.offer-item:hover { border-color:var(--border-gold); }
+.offer-check {
+  width:32px; height:32px; border-radius:50%;
+  background:var(--gold-dim); border:1px solid var(--border-gold);
+  display:flex; align-items:center; justify-content:center;
+  color:var(--gold); font-size:14px; flex-shrink:0; margin-top:2px;
+}
+.offer-body {}
+.offer-title { font-size:15px; font-weight:600; color:var(--white); margin-bottom:6px; }
+.offer-desc { font-size:13px; color:var(--text-muted); line-height:1.6; }
+
+/* Who we want */
+.who-section { padding:96px 24px; }
+.who-inner { max-width:800px; margin:0 auto; }
+.who-card {
+  background:var(--navy-mid); border:1px solid var(--border-gold);
+  border-radius:var(--radius); padding:48px 52px;
+  position:relative; overflow:hidden;
+}
+.who-card::after {
+  content:'👑'; position:absolute; right:32px; top:32px;
+  font-size:64px; opacity:0.06;
+}
+@media(max-width:600px){ .who-card { padding:32px 28px; } }
+.who-title {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(28px,4vw,40px); font-weight:700;
+  color:var(--gold); margin-bottom:8px;
+}
+.who-subtitle { font-size:15px; color:var(--text-muted); margin-bottom:32px; line-height:1.6; }
+.who-list { display:flex; flex-direction:column; gap:16px; }
+.who-item { display:flex; gap:16px; align-items:flex-start; }
+.who-diamond { color:var(--gold); font-size:10px; margin-top:5px; flex-shrink:0; }
+.who-text { font-size:15px; color:rgba(255,255,255,0.8); line-height:1.6; }
+
+/* Final CTA */
+.landing-cta {
+  padding:96px 24px; text-align:center;
+  background:var(--navy-mid);
+  border-top:1px solid var(--border);
+}
+.lcta-label { display:block; margin-bottom:16px; }
+.lcta-title {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(32px,5vw,56px); font-weight:700; color:var(--white);
+  line-height:1.1; margin-bottom:16px;
+}
+.lcta-title em { color:var(--gold); font-style:italic; }
+.lcta-sub { font-size:16px; color:var(--text-muted); margin-bottom:40px; line-height:1.7; }
+.lcta-meta { font-size:12px; color:var(--text-dim); margin-top:16px; letter-spacing:0.06em; }
+
+/* Footer */
+.site-footer {
+  background:var(--navy-deep); border-top:1px solid var(--border);
+  padding:32px 24px;
+}
+.footer-inner {
+  max-width:1100px; margin:0 auto;
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px;
+}
+.footer-brand { font-family:'Cormorant Garamond',serif; font-size:16px; font-weight:700; color:var(--gold); }
+.footer-links { display:flex; gap:24px; }
+.footer-link { font-size:12px; color:var(--text-dim); text-decoration:none; transition:color 0.2s; }
+.footer-link:hover { color:var(--gold); }
+.footer-copy { font-size:11px; color:var(--text-dim); }
+
+/* ════════════════════════════════
+   SCREEN 2 — APPLICATION FORM
+════════════════════════════════ */
+#s-form { background:var(--navy-deep); }
+
+.form-page { min-height:100vh; padding:60px 0 100px; }
+.form-container { max-width:680px; margin:0 auto; padding:0 24px; }
+
+.form-header { text-align:center; margin-bottom:48px; }
+.fh-crown { font-size:36px; margin-bottom:12px; }
+.fh-brand {
+  font-family:'Cormorant Garamond',serif;
+  font-size:16px; font-weight:600; color:var(--gold); letter-spacing:0.06em;
+  text-transform:uppercase; margin-bottom:16px; display:block;
+}
+.fh-title {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(30px,5vw,46px); font-weight:700; color:var(--white);
+  line-height:1.1; margin-bottom:12px;
+}
+.fh-title em { color:var(--gold); font-style:italic; }
+.fh-sub { font-size:15px; color:var(--text-muted); line-height:1.7; }
+
+/* Progress */
+.prog-wrap { margin-bottom:44px; }
+.prog-steps { display:flex; justify-content:space-between; margin-bottom:12px; gap:4px; }
+.prog-step {
+  flex:1; height:3px; border-radius:100px;
+  background:var(--border); transition:background 0.4s;
+}
+.prog-step.done { background:var(--gold); }
+.prog-step.active { background:rgba(201,168,76,0.5); }
+.prog-meta { display:flex; justify-content:space-between; }
+.prog-text { font-size:11px; font-weight:600; color:var(--text-dim); letter-spacing:0.1em; text-transform:uppercase; }
+.prog-pct { font-size:11px; font-weight:700; color:var(--gold); }
+
+/* Steps */
+.form-step { display:none; animation:stepIn 0.3s ease; }
+.form-step.active { display:block; }
+@keyframes stepIn { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+
+/* Form card */
+.form-card {
+  background:var(--navy-mid); border:1px solid var(--border);
+  border-radius:12px; padding:40px 44px; margin-bottom:20px;
+}
+@media(max-width:600px){ .form-card { padding:28px 24px; } }
+.card-section { margin-bottom:32px; }
+.card-section:last-child { margin-bottom:0; }
+.card-section-title {
+  font-size:10px; font-weight:700; letter-spacing:0.22em; text-transform:uppercase;
+  color:var(--gold); margin-bottom:20px; padding-bottom:10px;
+  border-bottom:1px solid var(--border-gold);
+  display:flex; align-items:center; gap:10px;
+}
+
+/* Fields */
+.field { margin-bottom:20px; }
+.field:last-child { margin-bottom:0; }
+.field-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+@media(max-width:480px){ .field-row { grid-template-columns:1fr; } }
+.field label {
+  display:block; font-size:12px; font-weight:600; color:rgba(255,255,255,0.6);
+  margin-bottom:8px; letter-spacing:0.05em; text-transform:uppercase;
+}
+.req { color:var(--gold); margin-left:2px; }
+.field input, .field select, .field textarea {
+  width:100%; padding:13px 16px;
+  background:rgba(255,255,255,0.05);
+  border:1px solid var(--border);
+  border-radius:6px; font-size:15px; color:var(--white);
+  outline:none; transition:all 0.2s;
+  appearance:none; -webkit-appearance:none;
+}
+.field select option { background:var(--navy-mid); color:var(--white); }
+.field input::placeholder, .field textarea::placeholder { color:var(--text-dim); }
+.field input:focus, .field select:focus, .field textarea:focus {
+  border-color:var(--gold); background:rgba(201,168,76,0.06);
+  box-shadow:0 0 0 3px rgba(201,168,76,0.1);
+}
+.field textarea { resize:vertical; min-height:100px; line-height:1.6; }
+.field-hint { font-size:11px; color:var(--text-dim); margin-top:6px; }
+
+/* Choice groups */
+.choice-group { display:flex; flex-direction:column; gap:10px; }
+.choice-item {
+  display:flex; align-items:flex-start; gap:14px;
+  background:rgba(255,255,255,0.03); border:1px solid var(--border);
+  border-radius:8px; padding:16px 18px; cursor:pointer;
+  transition:all 0.2s;
+}
+.choice-item:hover { border-color:var(--border-gold); background:var(--gold-dim); }
+.choice-item.selected { border-color:var(--gold); background:var(--gold-dim); }
+.choice-item input[type="radio"], .choice-item input[type="checkbox"] {
+  width:18px; height:18px; margin-top:1px; accent-color:var(--gold);
+  flex-shrink:0; cursor:pointer;
+  background:transparent; border:1px solid var(--border);
+  padding:0;
+}
+.choice-label { display:flex; flex-direction:column; gap:3px; }
+.choice-label strong { font-size:14px; font-weight:600; color:var(--white); }
+.choice-label span { font-size:12px; color:var(--text-muted); line-height:1.4; }
+.choice-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+@media(max-width:500px){ .choice-grid { grid-template-columns:1fr; } }
+
+/* Form nav */
+.form-nav {
+  display:flex; align-items:center; justify-content:space-between;
+  gap:12px; flex-wrap:wrap; margin-top:8px;
+}
+.btn-back-form {
+  background:transparent; color:var(--text-muted); border:1px solid var(--border);
+  font-size:13px; font-weight:600; padding:12px 24px; border-radius:6px;
+  cursor:pointer; transition:all 0.2s; display:flex; align-items:center; gap:6px;
+}
+.btn-back-form:hover { border-color:var(--border-gold); color:var(--white); }
+.btn-next-form {
+  background:var(--navy); color:var(--white); border:1px solid rgba(255,255,255,0.15);
+  font-size:13px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase;
+  padding:13px 32px; border-radius:6px; cursor:pointer; transition:all 0.2s;
+  display:flex; align-items:center; gap:8px;
+}
+.btn-next-form:hover { background:var(--navy-mid); border-color:var(--border-gold); }
+.btn-submit-form {
+  background:var(--gold); color:var(--navy); border:none;
+  font-size:13px; font-weight:800; letter-spacing:0.1em; text-transform:uppercase;
+  padding:15px 40px; border-radius:6px; cursor:pointer; transition:all 0.25s;
+  box-shadow:0 6px 30px rgba(201,168,76,0.3);
+  display:flex; align-items:center; gap:8px;
+}
+.btn-submit-form:hover { background:var(--gold-light); transform:translateY(-1px); }
+
+/* ════════════════════════════════
+   SCREEN 3 — QUALIFIED
+════════════════════════════════ */
+#s-qualified {
+  background:var(--navy-deep); min-height:100vh;
+  display:none; align-items:center; justify-content:center;
+}
+#s-qualified.active { display:flex; }
+
+.qual-page { padding:80px 24px; max-width:680px; margin:0 auto; text-align:center; }
+.qual-badge {
+  display:inline-flex; align-items:center; justify-content:center;
+  width:96px; height:96px; border-radius:50%;
+  background:var(--gold-dim); border:2px solid var(--border-gold);
+  font-size:44px; margin:0 auto 32px;
+}
+.qual-title {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(36px,5vw,56px); font-weight:700; color:var(--white);
+  line-height:1.1; margin-bottom:16px;
+}
+.qual-title em { color:var(--gold); font-style:italic; }
+.qual-p { font-size:16px; color:var(--text-muted); line-height:1.75; margin-bottom:40px; max-width:520px; margin-left:auto; margin-right:auto; }
+
+.steps-card {
+  background:var(--navy-mid); border:1px solid var(--border-gold);
+  border-radius:12px; padding:36px 40px; text-align:left; margin-bottom:36px;
+}
+@media(max-width:600px){ .steps-card { padding:24px; } }
+.steps-card-title { font-size:11px; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); margin-bottom:24px; }
+.next-steps { display:flex; flex-direction:column; gap:20px; }
+.next-step { display:flex; gap:18px; align-items:flex-start; }
+.ns-num {
+  width:36px; height:36px; border-radius:50%; flex-shrink:0;
+  border:2px solid var(--gold); color:var(--gold);
+  display:flex; align-items:center; justify-content:center;
+  font-size:14px; font-weight:800;
+}
+.ns-body { padding-top:6px; }
+.ns-title { font-size:15px; font-weight:600; color:var(--white); margin-bottom:4px; }
+.ns-desc { font-size:13px; color:var(--text-muted); line-height:1.6; }
+
+.cal-button {
+  display:inline-flex; align-items:center; gap:10px;
+  background:var(--gold); color:var(--navy); border:none;
+  font-size:14px; font-weight:800; letter-spacing:0.1em; text-transform:uppercase;
+  padding:18px 48px; border-radius:3px; cursor:pointer;
+  transition:all 0.25s; box-shadow:0 8px 40px rgba(201,168,76,0.3);
+}
+.cal-button:hover { background:var(--gold-light); transform:translateY(-2px); }
+
+/* ════════════════════════════════
+   SCREEN 4 — NOT QUALIFIED
+════════════════════════════════ */
+#s-nq {
+  background:var(--navy-deep); min-height:100vh;
+  display:none; align-items:center; justify-content:center;
+}
+#s-nq.active { display:flex; }
+
+.nq-page { padding:80px 24px; max-width:600px; margin:0 auto; text-align:center; }
+.nq-icon { font-size:64px; margin-bottom:24px; }
+.nq-title {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(32px,4vw,48px); font-weight:700; color:var(--white);
+  line-height:1.1; margin-bottom:16px;
+}
+.nq-p { font-size:15px; color:var(--text-muted); line-height:1.75; margin-bottom:28px; }
+.nq-card {
+  background:var(--navy-mid); border:1px solid var(--border);
+  border-radius:10px; padding:24px 28px; text-align:left;
+}
+.nq-card p { font-size:14px; color:var(--text-muted); line-height:1.7; }
+
+/* ════════════════════════════════
+   SCREEN 5 — ADMIN
+════════════════════════════════ */
+#s-admin { background:#0B1623; min-height:100vh; }
+#s-admin.active { display:block; }
+
+.admin-topbar {
+  background:#111E2E; border-bottom:1px solid rgba(255,255,255,0.07);
+  padding:0 28px; height:60px; display:flex; align-items:center; justify-content:space-between;
+}
+.atb-left { display:flex; align-items:center; gap:12px; }
+.atb-crown { font-size:18px; }
+.atb-title { font-family:'Cormorant Garamond',serif; font-size:16px; font-weight:700; color:var(--gold); }
+.atb-badge {
+  font-size:9px; font-weight:700; letter-spacing:0.15em; text-transform:uppercase;
+  background:rgba(201,168,76,0.12); color:var(--gold); padding:3px 10px;
+  border-radius:100px; border:1px solid var(--border-gold);
+}
+.atb-logout { background:none; border:none; color:rgba(255,255,255,0.3); font-size:12px; cursor:pointer; transition:color 0.2s; }
+.atb-logout:hover { color:rgba(255,255,255,0.7); }
+
+.admin-body { padding:28px; max-width:1200px; margin:0 auto; }
+
+/* Stats */
+.stats-row { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:28px; }
+@media(max-width:700px){ .stats-row { grid-template-columns:1fr 1fr; } }
+.stat {
+  background:#111E2E; border:1px solid rgba(255,255,255,0.07);
+  border-radius:10px; padding:20px 22px;
+}
+.stat-l { font-size:10px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:rgba(255,255,255,0.35); margin-bottom:8px; }
+.stat-v { font-size:30px; font-weight:800; color:var(--white); line-height:1; }
+.stat-s { font-size:11px; color:rgba(255,255,255,0.25); margin-top:4px; }
+.stat--gold .stat-v { color:var(--gold); }
+
+/* Controls */
+.admin-controls { display:flex; gap:8px; align-items:center; margin-bottom:18px; flex-wrap:wrap; }
+.f-btn {
+  font-size:11px; font-weight:600; letter-spacing:0.06em;
+  padding:7px 16px; border-radius:100px; cursor:pointer;
+  border:1px solid rgba(255,255,255,0.12); color:rgba(255,255,255,0.45);
+  background:transparent; transition:all 0.2s;
+}
+.f-btn:hover, .f-btn.on { background:var(--gold); border-color:var(--gold); color:var(--navy); }
+.a-search {
+  margin-left:auto; background:#111E2E; border:1px solid rgba(255,255,255,0.08);
+  border-radius:6px; padding:7px 14px; color:var(--white);
+  font-size:13px; outline:none; width:200px; transition:border-color 0.2s;
+}
+.a-search:focus { border-color:var(--border-gold); }
+.a-search::placeholder { color:rgba(255,255,255,0.25); }
+.csv-btn {
+  font-size:11px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase;
+  background:var(--gold-dim); color:var(--gold); border:1px solid var(--border-gold);
+  border-radius:6px; padding:8px 16px; cursor:pointer; transition:all 0.2s;
+}
+.csv-btn:hover { background:var(--gold); color:var(--navy); }
+
+/* Table */
+.tbl-wrap {
+  background:#111E2E; border:1px solid rgba(255,255,255,0.07);
+  border-radius:12px; overflow:hidden;
+}
+.a-table { width:100%; border-collapse:collapse; }
+.a-table th {
+  padding:13px 18px; text-align:left;
+  font-size:10px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase;
+  color:rgba(255,255,255,0.35); background:#0D1926;
+  border-bottom:1px solid rgba(255,255,255,0.06);
+}
+.a-table td {
+  padding:15px 18px; font-size:13px; color:rgba(255,255,255,0.75);
+  border-bottom:1px solid rgba(255,255,255,0.04); vertical-align:middle;
+}
+.a-table tr:last-child td { border-bottom:none; }
+.a-table tr:hover td { background:rgba(255,255,255,0.02); }
+
+.pill {
+  display:inline-flex; align-items:center;
+  font-size:9px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase;
+  padding:4px 10px; border-radius:100px;
+}
+.pill-new      { background:rgba(59,130,246,0.12); color:#60A5FA; border:1px solid rgba(59,130,246,0.25); }
+.pill-qualified{ background:rgba(22,163,74,0.12);  color:#4ADE80; border:1px solid rgba(22,163,74,0.25); }
+.pill-booked   { background:rgba(201,168,76,0.12); color:var(--gold); border:1px solid var(--border-gold); }
+.pill-rejected { background:rgba(220,38,38,0.08);  color:#F87171; border:1px solid rgba(220,38,38,0.2); }
+
+.vw-btn {
+  font-size:10px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase;
+  background:var(--gold-dim); color:var(--gold); border:1px solid var(--border-gold);
+  border-radius:4px; padding:6px 12px; cursor:pointer; transition:all 0.2s;
+}
+.vw-btn:hover { background:var(--gold); color:var(--navy); }
+
+/* Modal */
+.overlay {
+  display:none; position:fixed; inset:0; z-index:200;
+  background:rgba(0,0,0,0.8); backdrop-filter:blur(6px);
+  align-items:center; justify-content:center; padding:20px;
+}
+.overlay.open { display:flex; }
+.modal {
+  background:#111E2E; border:1px solid rgba(255,255,255,0.1);
+  border-radius:16px; width:100%; max-width:640px;
+  max-height:88vh; overflow-y:auto; padding:40px;
+  animation:stepIn 0.3s ease;
+}
+.modal-hdr { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:32px; }
+.modal-name { font-family:'Cormorant Garamond',serif; font-size:30px; font-weight:700; color:var(--white); line-height:1.1; }
+.modal-close {
+  background:rgba(255,255,255,0.08); border:none; color:rgba(255,255,255,0.6);
+  width:34px; height:34px; border-radius:50%; font-size:16px;
+  cursor:pointer; display:flex; align-items:center; justify-content:center;
+  flex-shrink:0; transition:all 0.2s;
+}
+.modal-close:hover { background:rgba(255,255,255,0.15); color:var(--white); }
+.modal-sec { margin-bottom:24px; }
+.modal-sec-title {
+  font-size:10px; font-weight:700; letter-spacing:0.2em; text-transform:uppercase;
+  color:var(--gold); margin-bottom:14px; padding-bottom:8px;
+  border-bottom:1px solid var(--border-gold);
+}
+.modal-qa { margin-bottom:12px; }
+.modal-q { font-size:11px; font-weight:600; color:rgba(255,255,255,0.4); margin-bottom:4px; letter-spacing:0.04em; }
+.modal-a { font-size:14px; color:var(--white); line-height:1.6; }
+.modal-actions { display:flex; gap:10px; margin-top:32px; flex-wrap:wrap; }
+.ma { font-size:11px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; padding:10px 20px; border-radius:6px; cursor:pointer; transition:all 0.2s; border:none; }
+.ma-book { background:var(--gold); color:var(--navy); }
+.ma-book:hover { background:var(--gold-light); }
+.ma-rej { background:rgba(220,38,38,0.1); color:#F87171; border:1px solid rgba(220,38,38,0.25) !important; }
+.ma-rej:hover { background:rgba(220,38,38,0.2); }
+.ma-qual { background:rgba(22,163,74,0.1); color:#4ADE80; border:1px solid rgba(22,163,74,0.25) !important; }
+.ma-qual:hover { background:rgba(22,163,74,0.2); }
+
+/* Admin login */
+.admin-login-wrap {
+  min-height:100vh; display:flex; align-items:center; justify-content:center;
+  background:#0B1623; padding:24px;
+}
+.login-box {
+  background:#111E2E; border:1px solid rgba(255,255,255,0.08);
+  border-radius:16px; padding:52px 44px; width:100%; max-width:420px; text-align:center;
+}
+.lb-crown { font-size:44px; margin-bottom:14px; }
+.lb-title { font-family:'Cormorant Garamond',serif; font-size:30px; font-weight:700; color:var(--gold); margin-bottom:6px; }
+.lb-sub { font-size:13px; color:rgba(255,255,255,0.35); margin-bottom:36px; }
+.lb-field { margin-bottom:16px; text-align:left; }
+.lb-field label { font-size:11px; font-weight:600; color:rgba(255,255,255,0.5); display:block; margin-bottom:7px; letter-spacing:0.08em; text-transform:uppercase; }
+.lb-field input {
+  width:100%; padding:13px 16px; background:rgba(255,255,255,0.05);
+  border:1px solid var(--border); border-radius:8px;
+  color:var(--white); font-size:15px; outline:none; transition:border-color 0.2s;
+}
+.lb-field input:focus { border-color:var(--gold); }
+.lb-btn {
+  width:100%; background:var(--gold); color:var(--navy); border:none;
+  font-size:13px; font-weight:800; letter-spacing:0.1em; text-transform:uppercase;
+  padding:15px; border-radius:8px; cursor:pointer; margin-top:8px;
+  transition:all 0.2s;
+}
+.lb-btn:hover { background:var(--gold-light); }
+.lb-err { font-size:12px; color:#F87171; margin-top:12px; display:none; }
+.lb-hint { font-size:11px; color:rgba(255,255,255,0.15); margin-top:20px; }
+
+/* ── RESPONSIVE ── */
+@media(max-width:480px){
+  .form-card { padding:24px 20px; }
+  .nav-inner { gap:12px; }
+  .trust-inner { flex-direction:column; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════
+     NAV
+══════════════════════════════ -->
+<nav class="site-nav" id="main-nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="https://royalcrowncleaners.co.uk" target="_blank">
+      <span class="nav-crown">👑</span>
+      <span class="nav-name">Royal Crown Cleaners</span>
+    </a>
+    <div style="display:flex;align-items:center;gap:20px">
+      <a class="nav-link" href="https://royalcrowncleaners.co.uk" target="_blank">Our Website</a>
+      <button class="nav-cta" onclick="scrollToApply()">Apply Now</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════
+     SCREEN 1 — LANDING
+══════════════════════════════ -->
+<div id="s-landing" class="screen active">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-inner">
+      <div class="hero-pill">
+        <span class="hero-pill-dot"></span>
+        Now Hiring · Hertfordshire · Bedfordshire · London
+      </div>
+      <h1 class="hero-h1">Wouldn't it be <em>amazing</em><br>to work with a team<br>that appreciates you?</h1>
+      <p class="hero-h2">"What if your job gave you the freedom to reach your personal dreams?"</p>
+      <p class="hero-p">
+        Do you want more stability in life? Royal Crown Cleaners is building a team of professional, trusted cleaners across Hertfordshire, Bedfordshire and London — and we do things differently.
+      </p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="goTo('s-form');initForm()">
+          Apply Now
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+        <a class="btn-ghost" href="#what-we-offer">Learn More ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST STRIP -->
+  <div class="trust-strip">
+    <div class="trust-inner">
+      <div class="trust-item"><span class="trust-icon">💷</span><span class="trust-text">Fixed Pay Per Job</span></div>
+      <div class="trust-item"><span class="trust-icon">🕐</span><span class="trust-text">Flexible Hours</span></div>
+      <div class="trust-item"><span class="trust-icon">✅</span><span class="trust-text">Consistent Bookings</span></div>
+      <div class="trust-item"><span class="trust-icon">🚀</span><span class="trust-text">Room to Grow</span></div>
+      <div class="trust-item"><span class="trust-icon">📞</span><span class="trust-text">We Communicate</span></div>
+    </div>
+  </div>
+
+  <!-- HOOK QUESTIONS -->
+  <section class="hooks-section">
+    <div class="container">
+      <div class="hooks-header">
+        <span class="sec-label">Why Join Us</span>
+        <h2 class="hooks-title">Three questions we <em>want</em><br>you to ask yourself</h2>
+        <p class="hooks-sub">If any of these resonate — we'd love to hear from you.</p>
+      </div>
+      <div class="hooks-grid">
+        <div class="hook-card">
+          <div class="hook-num">01</div>
+          <div class="hook-icon">💡</div>
+          <div class="hook-q">"Wouldn't it be amazing to work with a team that genuinely appreciates what you do?"</div>
+          <p class="hook-a">At Royal Crown, your work matters. We're building something premium — and that starts with the people on the ground.</p>
+        </div>
+        <div class="hook-card">
+          <div class="hook-num">02</div>
+          <div class="hook-icon">🌟</div>
+          <div class="hook-q">"What if your job gave you the freedom to build the life you actually want?"</div>
+          <p class="hook-a">Flexible scheduling means you work around your life. Not the other way around. Choose the days and hours that suit you.</p>
+        </div>
+        <div class="hook-card">
+          <div class="hook-num">03</div>
+          <div class="hook-icon">🏆</div>
+          <div class="hook-q">"Do you want more stability — knowing exactly what you'll earn before you start?"</div>
+          <p class="hook-a">Fixed pay per job, every time. No surprises. No underpayment. You know what you're earning before you arrive.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT WE OFFER -->
+  <section class="offer-section" id="what-we-offer">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:56px">
+        <span class="sec-label" style="display:block;margin-bottom:16px">What Royal Crown Offers</span>
+        <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(30px,4vw,48px);font-weight:700;color:var(--white);line-height:1.1">A role that works <em style="color:var(--gold);font-style:italic">for</em> you</h2>
+      </div>
+      <div class="offer-grid">
+        <div class="offer-item">
+          <div class="offer-check">◆</div>
+          <div class="offer-body"><div class="offer-title">Fixed pay per job</div><div class="offer-desc">No nasty surprises. No underpayment. Your rate is agreed upfront on every single job.</div></div>
+        </div>
+        <div class="offer-item">
+          <div class="offer-check">◆</div>
+          <div class="offer-body"><div class="offer-title">Consistent bookings</div><div class="offer-desc">We handle all the client finding so you don't have to go searching for work.</div></div>
+        </div>
+        <div class="offer-item">
+          <div class="offer-check">◆</div>
+          <div class="offer-body"><div class="offer-title">Flexible scheduling</div><div class="offer-desc">Tell us your availability and we work around it. Part-time, full-time — you choose.</div></div>
+        </div>
+        <div class="offer-item">
+          <div class="offer-check">◆</div>
+          <div class="offer-body"><div class="offer-title">Professional support</div><div class="offer-desc">We have your back. If issues arise with a client, we step in and handle it.</div></div>
+        </div>
+        <div class="offer-item">
+          <div class="offer-check">◆</div>
+          <div class="offer-body"><div class="offer-title">A company that communicates</div><div class="offer-desc">No ghost jobs, no last-minute cancellations without notice. We respect your time.</div></div>
+        </div>
+        <div class="offer-item">
+          <div class="offer-check">◆</div>
+          <div class="offer-body"><div class="offer-title">Room to grow with us</div><div class="offer-desc">As Royal Crown scales, the best cleaners get first pick of premium, high-value jobs.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO WE WANT -->
+  <section class="who-section">
+    <div class="who-inner">
+      <div style="text-align:center;margin-bottom:40px">
+        <span class="sec-label" style="display:block;margin-bottom:16px">Who We're Looking For</span>
+      </div>
+      <div class="who-card">
+        <div class="who-title">The Royal Crown Standard</div>
+        <p class="who-subtitle">We're not just hiring anyone. We're building a team that represents everything Royal Crown stands for — professionalism, reliability, and genuine pride in the work.</p>
+        <div class="who-list">
+          <div class="who-item"><span class="who-diamond">◆</span><span class="who-text">Someone who takes genuine pride in delivering a 5-star result every time — not just when it's convenient</span></div>
+          <div class="who-item"><span class="who-diamond">◆</span><span class="who-text">Reliable — when you commit to a job, you show up. Every time, without excuses</span></div>
+          <div class="who-item"><span class="who-diamond">◆</span><span class="who-text">Trustworthy — our clients open their homes and businesses to you. That trust is everything</span></div>
+          <div class="who-item"><span class="who-diamond">◆</span><span class="who-text">A good communicator — if something comes up, you let us know before it becomes a problem</span></div>
+          <div class="who-item"><span class="who-diamond">◆</span><span class="who-text">Based in Hertfordshire, Bedfordshire or London with reliable access to transport</span></div>
+          <div class="who-item"><span class="who-diamond">◆</span><span class="who-text">Previous cleaning experience is a plus — but the right attitude matters more than a CV to us</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="landing-cta" id="apply-section">
+    <span class="sec-label lcta-label">Ready to Join?</span>
+    <h2 class="lcta-title">Every space deserves<br>a <em>Royal</em> standard.</h2>
+    <p class="lcta-sub">So does every team member. Apply in 3–5 minutes. No CV required.<br>We'll be in touch within 48 hours.</p>
+    <button class="btn-primary" onclick="goTo('s-form');initForm()" style="margin:0 auto">
+      Start Your Application
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </button>
+    <p class="lcta-meta">Takes 3–5 minutes · Fully confidential · We read every application personally</p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span class="footer-brand">👑 Royal Crown Cleaners</span>
+      <div class="footer-links">
+        <a class="footer-link" href="https://royalcrowncleaners.co.uk" target="_blank">Main Website</a>
+        <a class="footer-link" href="mailto:Admin@royalcrowncleaners.co.uk">Contact Us</a>
+        <a class="footer-link" href="#" onclick="goTo('s-admin');return false;">Admin</a>
+      </div>
+      <span class="footer-copy">© 2025 Royal Crown Cleaners Ltd · Hertfordshire</span>
+    </div>
+  </footer>
+
+</div><!-- /s-landing -->
+
+<!-- ══════════════════════════════
+     SCREEN 2 — FORM
+══════════════════════════════ -->
+<div id="s-form" class="screen">
+  <div class="form-page">
+    <div class="form-container">
+
+      <div class="form-header">
+        <div class="fh-crown">👑</div>
+        <span class="fh-brand">Royal Crown Cleaners · Application</span>
+        <h1 class="fh-title">Your <em>Application</em></h1>
+        <p class="fh-sub">Answer honestly — there are no trick questions. This helps us find the right fit for both of us.</p>
+      </div>
+
+      <div class="prog-wrap">
+        <div class="prog-steps" id="prog-steps">
+          <div class="prog-step active" id="ps-1"></div>
+          <div class="prog-step" id="ps-2"></div>
+          <div class="prog-step" id="ps-3"></div>
+          <div class="prog-step" id="ps-4"></div>
+        </div>
+        <div class="prog-meta">
+          <span class="prog-text" id="prog-text">Step 1 of 4 — Personal Details</span>
+          <span class="prog-pct" id="prog-pct">0%</span>
+        </div>
+      </div>
+
+      <!-- STEP 1 -->
+      <div class="form-step active" id="step-1">
+        <div class="form-card">
+          <div class="card-section">
+            <div class="card-section-title">👤 Personal Details</div>
+            <div class="field-row">
+              <div class="field"><label>First Name <span class="req">*</span></label><input type="text" id="f-fname" placeholder="First name"></div>
+              <div class="field"><label>Last Name <span class="req">*</span></label><input type="text" id="f-lname" placeholder="Last name"></div>
+            </div>
+            <div class="field"><label>Phone Number <span class="req">*</span></label><input type="tel" id="f-phone" placeholder="07xxx xxxxxx"></div>
+            <div class="field"><label>Email Address <span class="req">*</span></label><input type="email" id="f-email" placeholder="your@email.com"></div>
+            <div class="field"><label>Your Town / City <span class="req">*</span></label><input type="text" id="f-location" placeholder="e.g. Stevenage, Watford, St Albans..."></div>
+          </div>
+          <div class="card-section">
+            <div class="card-section-title">📅 Availability</div>
+            <div class="field">
+              <label>How many days per week can you work? <span class="req">*</span></label>
+              <div class="choice-group" id="rg-days">
+                <label class="choice-item" onclick="sr(this,'rg-days')"><input type="radio" name="days" value="1-2"><div class="choice-label"><strong>1–2 days/week</strong><span>Part time, light availability</span></div></label>
+                <label class="choice-item" onclick="sr(this,'rg-days')"><input type="radio" name="days" value="3-4"><div class="choice-label"><strong>3–4 days/week</strong><span>Good steady availability</span></div></label>
+                <label class="choice-item" onclick="sr(this,'rg-days')"><input type="radio" name="days" value="5+"><div class="choice-label"><strong>5+ days/week</strong><span>Full availability</span></div></label>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="form-nav">
+          <button class="btn-back-form" onclick="goTo('s-landing')">← Back</button>
+          <button class="btn-next-form" onclick="nextStep(1)">Continue →</button>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="form-step" id="step-2">
+        <div class="form-card">
+          <div class="card-section">
+            <div class="card-section-title">🧹 Your Experience</div>
+            <div class="field">
+              <label>Do you have previous cleaning experience? <span class="req">*</span></label>
+              <div class="choice-group" id="rg-exp">
+                <label class="choice-item" onclick="sr(this,'rg-exp')"><input type="radio" name="exp" value="pro"><div class="choice-label"><strong>Yes — professional cleaner</strong><span>Agency, self-employed or employed</span></div></label>
+                <label class="choice-item" onclick="sr(this,'rg-exp')"><input type="radio" name="exp" value="domestic"><div class="choice-label"><strong>Yes — domestic/home cleaning</strong><span>Not professionally but experienced</span></div></label>
+                <label class="choice-item" onclick="sr(this,'rg-exp')"><input type="radio" name="exp" value="none"><div class="choice-label"><strong>No formal experience</strong><span>Eager to learn — attitude matters more</span></div></label>
+              </div>
+            </div>
+          </div>
+          <div class="card-section">
+            <div class="card-section-title">🏠 Services You're Comfortable With</div>
+            <div class="field">
+              <label>Select all that apply <span class="req">*</span></label>
+              <div class="choice-grid" id="cg-svcs">
+                <label class="choice-item" onclick="tc(this)"><input type="checkbox" value="regular"><div class="choice-label"><strong>Regular cleans</strong></div></label>
+                <label class="choice-item" onclick="tc(this)"><input type="checkbox" value="deep"><div class="choice-label"><strong>Deep cleans</strong></div></label>
+                <label class="choice-item" onclick="tc(this)"><input type="checkbox" value="eot"><div class="choice-label"><strong>End of tenancy</strong></div></label>
+                <label class="choice-item" onclick="tc(this)"><input type="checkbox" value="airbnb"><div class="choice-label"><strong>Airbnb turnovers</strong></div></label>
+                <label class="choice-item" onclick="tc(this)"><input type="checkbox" value="commercial"><div class="choice-label"><strong>Commercial / offices</strong></div></label>
+                <label class="choice-item" onclick="tc(this)"><input type="checkbox" value="elderly"><div class="choice-label"><strong>Elderly care</strong></div></label>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="form-nav">
+          <button class="btn-back-form" onclick="prevStep(2)">← Back</button>
+          <button class="btn-next-form" onclick="nextStep(2)">Continue →</button>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="form-step" id="step-3">
+        <div class="form-card">
+          <div class="card-section">
+            <div class="card-section-title">✅ Important Questions</div>
+            <div class="field">
+              <label>Are you legally able to work in the UK? <span class="req">*</span></label>
+              <div class="choice-group" id="rg-work">
+                <label class="choice-item" onclick="sr(this,'rg-work')"><input type="radio" name="work" value="yes"><div class="choice-label"><strong>Yes</strong></div></label>
+                <label class="choice-item" onclick="sr(this,'rg-work')"><input type="radio" name="work" value="no"><div class="choice-label"><strong>No</strong></div></label>
+              </div>
+            </div>
+            <div class="field">
+              <label>Do you have reliable transport? <span class="req">*</span></label>
+              <div class="choice-group" id="rg-transport">
+                <label class="choice-item" onclick="sr(this,'rg-transport')"><input type="radio" name="transport" value="car"><div class="choice-label"><strong>🚗 Yes — own vehicle</strong></div></label>
+                <label class="choice-item" onclick="sr(this,'rg-transport')"><input type="radio" name="transport" value="public"><div class="choice-label"><strong>🚌 Yes — reliable public transport</strong></div></label>
+                <label class="choice-item" onclick="sr(this,'rg-transport')"><input type="radio" name="transport" value="limited"><div class="choice-label"><strong>⚠️ Limited — small area only</strong></div></label>
+              </div>
+            </div>
+            <div class="field">
+              <label>Are you comfortable with background checks? <span class="req">*</span></label>
+              <div class="choice-group" id="rg-dbs">
+                <label class="choice-item" onclick="sr(this,'rg-dbs')"><input type="radio" name="dbs" value="yes"><div class="choice-label"><strong>Yes — completely fine with this</strong><span>Required for all cleaners entering clients' homes</span></div></label>
+                <label class="choice-item" onclick="sr(this,'rg-dbs')"><input type="radio" name="dbs" value="no"><div class="choice-label"><strong>No — not comfortable</strong></div></label>
+              </div>
+            </div>
+            <div class="field">
+              <label>How quickly could you start? <span class="req">*</span></label>
+              <div class="choice-group" id="rg-start">
+                <label class="choice-item" onclick="sr(this,'rg-start')"><input type="radio" name="start" value="now"><div class="choice-label"><strong>Immediately</strong></div></label>
+                <label class="choice-item" onclick="sr(this,'rg-start')"><input type="radio" name="start" value="week"><div class="choice-label"><strong>Within 1 week</strong></div></label>
+                <label class="choice-item" onclick="sr(this,'rg-start')"><input type="radio" name="start" value="2weeks"><div class="choice-label"><strong>2+ weeks</strong></div></label>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="form-nav">
+          <button class="btn-back-form" onclick="prevStep(3)">← Back</button>
+          <button class="btn-next-form" onclick="nextStep(3)">Continue →</button>
+        </div>
+      </div>
+
+      <!-- STEP 4 -->
+      <div class="form-step" id="step-4">
+        <div class="form-card">
+          <div class="card-section">
+            <div class="card-section-title">✍️ About You</div>
+            <div class="field">
+              <label>Why do you want to work with Royal Crown Cleaners? <span class="req">*</span></label>
+              <textarea id="f-why" placeholder="Tell us what attracted you and why you'd be a great fit..."></textarea>
+              <div class="field-hint">No right or wrong answer — be genuine.</div>
+            </div>
+            <div class="field">
+              <label>What does a 5-star clean look like to you? <span class="req">*</span></label>
+              <textarea id="f-5star" placeholder="Describe what makes a truly excellent clean in your eyes..."></textarea>
+            </div>
+            <div class="field">
+              <label>Anything else you'd like us to know?</label>
+              <textarea id="f-extra" placeholder="Optional — add anything else here..."></textarea>
+            </div>
+            <div class="field">
+              <label>How did you hear about this? <span class="req">*</span></label>
+              <select id="f-source">
+                <option value="">Select one...</option>
+                <option>Facebook</option>
+                <option>Instagram</option>
+                <option>Indeed</option>
+                <option>Gumtree</option>
+                <option>Nextdoor</option>
+                <option>Word of mouth</option>
+                <option>Google</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="form-nav">
+          <button class="btn-back-form" onclick="prevStep(4)">← Back</button>
+          <button class="btn-submit-form" onclick="submitForm()">
+            Submit Application 👑
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     SCREEN 3 — QUALIFIED
+══════════════════════════════ -->
+<div id="s-qualified" class="screen">
+  <div class="qual-page">
+    <div class="qual-badge">🎉</div>
+    <h2 class="qual-title">You're through to<br>the <em>next step</em></h2>
+    <p class="qual-p">Congratulations — based on your answers, we'd love to have a conversation. Every application is reviewed personally and yours has stood out. The next step is a short 15–20 minute call with one of our directors.</p>
+    <div class="steps-card">
+      <div class="steps-card-title">What Happens Next</div>
+      <div class="next-steps">
+        <div class="next-step"><div class="ns-num">1</div><div class="ns-body"><div class="ns-title">Book your call slot</div><div class="ns-desc">Choose a time that works for you using the button below — we're flexible.</div></div></div>
+        <div class="next-step"><div class="ns-num">2</div><div class="ns-body"><div class="ns-title">We review your answers</div><div class="ns-desc">Before we speak, we'll have already read everything you wrote — no repeating yourself.</div></div></div>
+        <div class="next-step"><div class="ns-num">3</div><div class="ns-body"><div class="ns-title">A relaxed 15–20 min chat</div><div class="ns-desc">No formal interview pressure. We want to get to know you — and you can ask us anything.</div></div></div>
+        <div class="next-step"><div class="ns-num">4</div><div class="ns-body"><div class="ns-title">Onboarding & first job</div><div class="ns-desc">If it's a great fit, we get you set up and your first booking confirmed quickly.</div></div></div>
+      </div>
+    </div>
+    <button class="cal-button" onclick="alert('Add your Calendly link here:\ne.g. https://calendly.com/royalcrowncln\n\nReplace this alert with a window.open() to your booking link.')">
+      📅 Book Your Call Now
+    </button>
+    <p style="font-size:13px;color:var(--text-dim);margin-top:16px">Can't find a suitable time? Email us at Admin@royalcrowncleaners.co.uk</p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     SCREEN 4 — NOT QUALIFIED
+══════════════════════════════ -->
+<div id="s-nq" class="screen">
+  <div class="nq-page">
+    <div class="nq-icon">🙏</div>
+    <h2 class="nq-title">Thank You for Applying</h2>
+    <p class="nq-p">We genuinely appreciate you taking the time to apply to Royal Crown Cleaners. Unfortunately, based on your answers we're unable to move forward at this stage.</p>
+    <div class="nq-card">
+      <p>This doesn't reflect on you as a person — it simply means the role isn't the right fit right now. Our requirements around right to work and background checks are non-negotiable as we're responsible for the clients who open their homes to us. We wish you all the best.</p>
+    </div>
+    <p style="font-size:13px;color:var(--text-dim);margin-top:20px">If your circumstances change in future, you're welcome to reapply.</p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     SCREEN 5 — ADMIN
+══════════════════════════════ -->
+<div id="s-admin" class="screen">
+
+  <div id="login-view" class="admin-login-wrap">
+    <div class="login-box">
+      <div class="lb-crown">👑</div>
+      <div class="lb-title">Admin Portal</div>
+      <div class="lb-sub">Royal Crown Cleaners · Hiring Dashboard</div>
+      <div class="lb-field"><label>Password</label><input type="password" id="a-pass" placeholder="Enter password" onkeydown="if(event.key==='Enter')doLogin()"></div>
+      <button class="lb-btn" onclick="doLogin()">Access Dashboard</button>
+      <div class="lb-err" id="login-err">Incorrect password. Please try again.</div>
+      <div class="lb-hint">Demo password: royal2024</div>
+    </div>
+  </div>
+
+  <div id="dash-view" style="display:none">
+    <div class="admin-topbar">
+      <div class="atb-left">
+        <span class="atb-crown">👑</span>
+        <span class="atb-title">Royal Crown Cleaners</span>
+        <span class="atb-badge">Hiring Dashboard</span>
+      </div>
+      <button class="atb-logout" onclick="doLogout()">Log out</button>
+    </div>
+
+    <div class="admin-body">
+      <div class="stats-row">
+        <div class="stat"><div class="stat-l">Total Applications</div><div class="stat-v" id="s-total">0</div><div class="stat-s">All time</div></div>
+        <div class="stat stat--gold"><div class="stat-l">Qualified</div><div class="stat-v" id="s-qual">0</div><div class="stat-s">Ready to call</div></div>
+        <div class="stat"><div class="stat-l">Calls Booked</div><div class="stat-v" id="s-booked">0</div><div class="stat-s">Scheduled</div></div>
+        <div class="stat"><div class="stat-l">New</div><div class="stat-v" id="s-new">0</div><div class="stat-s">Unreviewed</div></div>
+      </div>
+
+      <div class="admin-controls">
+        <button class="f-btn on" onclick="filt('all',this)">All</button>
+        <button class="f-btn" onclick="filt('new',this)">New</button>
+        <button class="f-btn" onclick="filt('qualified',this)">Qualified</button>
+        <button class="f-btn" onclick="filt('booked',this)">Booked</button>
+        <button class="f-btn" onclick="filt('rejected',this)">Rejected</button>
+        <input class="a-search" placeholder="🔍 Search name or location..." oninput="doSearch(this.value)">
+        <button class="csv-btn" onclick="exportCSV()">↓ Export CSV</button>
+      </div>
+
+      <div class="tbl-wrap">
+        <table class="a-table">
+          <thead><tr><th>Applicant</th><th>Location</th><th>Days/Wk</th><th>Transport</th><th>Start</th><th>Status</th><th>Source</th><th></th></tr></thead>
+          <tbody id="tbl-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- MODAL -->
+<div class="overlay" id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal" id="modal-body"></div>
+</div>
+
+<script>
+// ══ STATE ══════════════════════════════
+const PASS = 'royal2024';
+let apps = JSON.parse(localStorage.getItem('rcc_apps')||'[]');
+let curFilter = 'all', curSearch = '';
+let curStep = 1;
+
+// ══ NAVIGATION ═════════════════════════
+function goTo(id) {
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0,behavior:'instant'});
+  // Hide nav on non-landing screens
+  document.getElementById('main-nav').style.display = (id==='s-landing') ? '' : 'none';
+}
+
+function scrollToApply() {
+  document.getElementById('apply-section').scrollIntoView({behavior:'smooth'});
+}
+
+// ══ FORM INIT ══════════════════════════
+function initForm() {
+  curStep = 1;
+  document.querySelectorAll('.form-step').forEach(s=>s.classList.remove('active'));
+  document.getElementById('step-1').classList.add('active');
+  updateProg();
+}
+
+const stepLabels = ['Personal Details','Your Experience','Important Questions','About You'];
+
+function updateProg() {
+  for(let i=1;i<=4;i++){
+    const el = document.getElementById(`ps-${i}`);
+    el.className = 'prog-step' + (i<curStep?' done':(i===curStep?' active':''));
+  }
+  const pct = Math.round(((curStep-1)/4)*100);
+  document.getElementById('prog-text').textContent = `Step ${curStep} of 4 — ${stepLabels[curStep-1]}`;
+  document.getElementById('prog-pct').textContent = pct+'%';
+}
+
+// ══ CHOICE HELPERS ═════════════════════
+function sr(el, gid) {
+  document.querySelectorAll(`#${gid} .choice-item`).forEach(i=>i.classList.remove('selected'));
+  el.classList.add('selected');
+}
+function tc(el) { el.classList.toggle('selected'); }
+function grv(name) { const el=document.querySelector(`input[name="${name}"]:checked`); return el?el.value:''; }
+function gcb(gid) { return [...document.querySelectorAll(`#${gid} .choice-item.selected input`)].map(i=>i.value); }
+
+// ══ VALIDATION ═════════════════════════
+function validate(n) {
+  if(n===1){
+    if(!document.getElementById('f-fname').value.trim()||
+       !document.getElementById('f-lname').value.trim()||
+       !document.getElementById('f-phone').value.trim()||
+       !document.getElementById('f-email').value.trim()||
+       !document.getElementById('f-location').value.trim()||
+       !grv('days')){ alert('Please complete all fields before continuing.'); return false; }
+  }
+  if(n===2){
+    if(!grv('exp')){ alert('Please select your experience level.'); return false; }
+    if(gcb('cg-svcs').length===0){ alert('Please select at least one service type.'); return false; }
+  }
+  if(n===3){
+    if(!grv('work')||!grv('transport')||!grv('dbs')||!grv('start')){ alert('Please answer all questions.'); return false; }
+  }
+  if(n===4){
+    if(!document.getElementById('f-why').value.trim()||
+       !document.getElementById('f-5star').value.trim()||
+       !document.getElementById('f-source').value){ alert('Please complete all required fields.'); return false; }
+  }
+  return true;
+}
+
+function nextStep(n) {
+  if(!validate(n)) return;
+  document.getElementById(`step-${n}`).classList.remove('active');
+  curStep = n+1;
+  document.getElementById(`step-${curStep}`).classList.add('active');
+  updateProg();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function prevStep(n) {
+  document.getElementById(`step-${n}`).classList.remove('active');
+  curStep = n-1;
+  document.getElementById(`step-${curStep}`).classList.add('active');
+  updateProg();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ══ SUBMIT ═════════════════════════════
+function submitForm() {
+  if(!validate(4)) return;
+  const work=grv('work'), dbs=grv('dbs');
+  const disq = (work==='no')||(dbs==='no');
+
+  const app = {
+    id:Date.now(),
+    date:new Date().toLocaleDateString('en-GB'),
+    fname:document.getElementById('f-fname').value.trim(),
+    lname:document.getElementById('f-lname').value.trim(),
+    phone:document.getElementById('f-phone').value.trim(),
+    email:document.getElementById('f-email').value.trim(),
+    location:document.getElementById('f-location').value.trim(),
+    days:grv('days'), experience:grv('exp'),
+    services:gcb('cg-svcs').join(', '),
+    work, transport:grv('transport'), dbs, start:grv('start'),
+    why:document.getElementById('f-why').value.trim(),
+    fiveStar:document.getElementById('f-5star').value.trim(),
+    extra:document.getElementById('f-extra').value.trim(),
+    source:document.getElementById('f-source').value,
+    qualified:!disq, status:disq?'rejected':'new'
+  };
+
+  apps.push(app);
+  localStorage.setItem('rcc_apps', JSON.stringify(apps));
+  goTo(disq?'s-nq':'s-qualified');
+}
+
+// ══ ADMIN ══════════════════════════════
+function doLogin() {
+  if(document.getElementById('a-pass').value===PASS){
+    document.getElementById('login-view').style.display='none';
+    document.getElementById('dash-view').style.display='block';
+    renderDash();
+  } else {
+    document.getElementById('login-err').style.display='block';
+  }
+}
+function doLogout() {
+  document.getElementById('login-view').style.display='flex';
+  document.getElementById('dash-view').style.display='none';
+  document.getElementById('a-pass').value='';
+}
+
+function renderDash() {
+  apps = JSON.parse(localStorage.getItem('rcc_apps')||'[]');
+  if(!apps.length) apps = demoData();
+  document.getElementById('s-total').textContent = apps.length;
+  document.getElementById('s-qual').textContent  = apps.filter(a=>a.qualified).length;
+  document.getElementById('s-booked').textContent= apps.filter(a=>a.status==='booked').length;
+  document.getElementById('s-new').textContent   = apps.filter(a=>a.status==='new').length;
+  renderTable();
+}
+
+function renderTable() {
+  let filtered = apps.filter(a=>{
+    if(curFilter!=='all'&&a.status!==curFilter) return false;
+    if(curSearch){
+      const q=curSearch.toLowerCase();
+      if(!`${a.fname} ${a.lname} ${a.location}`.toLowerCase().includes(q)) return false;
+    }
+    return true;
+  });
+  const tb = document.getElementById('tbl-body');
+  tb.innerHTML = !filtered.length
+    ? `<tr><td colspan="8" style="text-align:center;color:rgba(255,255,255,0.25);padding:44px">No applications found</td></tr>`
+    : filtered.map(a=>`
+      <tr>
+        <td><strong style="color:#fff">${a.fname} ${a.lname}</strong><br><span style="font-size:11px;color:rgba(255,255,255,0.3)">${a.date}</span></td>
+        <td>${a.location}</td>
+        <td>${a.days}/wk</td>
+        <td style="font-size:12px">${a.transport==='car'?'🚗 Own car':a.transport==='public'?'🚌 Public':'⚠️ Limited'}</td>
+        <td style="font-size:12px">${a.start==='now'?'Immediately':a.start==='week'?'1 week':'2+ wks'}</td>
+        <td><span class="pill pill-${a.status}">${a.status}</span></td>
+        <td style="font-size:12px;color:rgba(255,255,255,0.35)">${a.source||'—'}</td>
+        <td><button class="vw-btn" onclick="viewApp(${a.id})">View</button></td>
+      </tr>`).join('');
+}
+
+function filt(f,btn) {
+  curFilter=f;
+  document.querySelectorAll('.f-btn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  renderTable();
+}
+function doSearch(q){ curSearch=q; renderTable(); }
+
+function viewApp(id) {
+  const a=apps.find(x=>x.id===id); if(!a) return;
+  document.getElementById('modal-body').innerHTML=`
+    <div class="modal-hdr">
+      <div><div class="modal-name">${a.fname} ${a.lname}</div><div style="margin-top:8px"><span class="pill pill-${a.status}">${a.status}</span></div></div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-sec">
+      <div class="modal-sec-title">Contact</div>
+      <div class="modal-qa"><div class="modal-q">Phone</div><div class="modal-a">${a.phone}</div></div>
+      <div class="modal-qa"><div class="modal-q">Email</div><div class="modal-a">${a.email}</div></div>
+      <div class="modal-qa"><div class="modal-q">Location</div><div class="modal-a">${a.location}</div></div>
+      <div class="modal-qa"><div class="modal-q">Source</div><div class="modal-a">${a.source}</div></div>
+    </div>
+    <div class="modal-sec">
+      <div class="modal-sec-title">Logistics</div>
+      <div class="modal-qa"><div class="modal-q">Days/week</div><div class="modal-a">${a.days}</div></div>
+      <div class="modal-qa"><div class="modal-q">Transport</div><div class="modal-a">${a.transport==='car'?'Own vehicle':a.transport==='public'?'Public transport':'Limited'}</div></div>
+      <div class="modal-qa"><div class="modal-q">Can start</div><div class="modal-a">${a.start==='now'?'Immediately':a.start==='week'?'Within 1 week':'2+ weeks'}</div></div>
+      <div class="modal-qa"><div class="modal-q">Right to work</div><div class="modal-a">${a.work==='yes'?'✅ Yes':'❌ No'}</div></div>
+      <div class="modal-qa"><div class="modal-q">Background check consent</div><div class="modal-a">${a.dbs==='yes'?'✅ Yes':'❌ No'}</div></div>
+    </div>
+    <div class="modal-sec">
+      <div class="modal-sec-title">Experience</div>
+      <div class="modal-qa"><div class="modal-q">Level</div><div class="modal-a">${a.experience==='pro'?'Professional cleaner':a.experience==='domestic'?'Domestic/home':'No formal experience'}</div></div>
+      <div class="modal-qa"><div class="modal-q">Services</div><div class="modal-a">${a.services||'—'}</div></div>
+    </div>
+    <div class="modal-sec">
+      <div class="modal-sec-title">Written Answers</div>
+      <div class="modal-qa"><div class="modal-q">Why Royal Crown?</div><div class="modal-a">${a.why}</div></div>
+      <div class="modal-qa"><div class="modal-q">5-star clean</div><div class="modal-a">${a.fiveStar}</div></div>
+      ${a.extra?`<div class="modal-qa"><div class="modal-q">Additional</div><div class="modal-a">${a.extra}</div></div>`:''}
+    </div>
+    <div class="modal-actions">
+      <button class="ma ma-book" onclick="setStatus(${a.id},'booked')">📅 Mark Booked</button>
+      <button class="ma ma-qual" onclick="setStatus(${a.id},'qualified')">⭐ Qualified</button>
+      <button class="ma ma-rej"  onclick="setStatus(${a.id},'rejected')">✕ Reject</button>
+    </div>`;
+  document.getElementById('modal-overlay').classList.add('open');
+}
+
+function setStatus(id,s) {
+  const i=apps.findIndex(a=>a.id===id);
+  if(i>-1){ apps[i].status=s; localStorage.setItem('rcc_apps',JSON.stringify(apps)); }
+  closeModal(); renderDash();
+}
+
+function closeModal(e) {
+  if(!e||e.target.id==='modal-overlay') document.getElementById('modal-overlay').classList.remove('open');
+}
+
+function exportCSV() {
+  const h=['Name','Phone','Email','Location','Days/Wk','Transport','Start','Experience','Services','Right to Work','DBS','Status','Source','Date'];
+  const rows=apps.map(a=>[`${a.fname} ${a.lname}`,a.phone,a.email,a.location,a.days,a.transport,a.start,a.experience,a.services,a.work,a.dbs,a.status,a.source,a.date]);
+  const csv=[h,...rows].map(r=>r.map(c=>`"${(c||'').toString().replace(/"/g,'""')}"`).join(',')).join('\n');
+  const b=new Blob([csv],{type:'text/csv'});
+  const u=URL.createObjectURL(b);
+  const a=document.createElement('a'); a.href=u; a.download='RCC_Hiring.csv'; a.click();
+}
+
+function demoData() {
+  return [
+    {id:1,date:'14/04/2025',fname:'Sarah',lname:'Mitchell',phone:'07712345678',email:'sarah.m@email.com',location:'Stevenage',days:'3-4 days',experience:'pro',services:'regular, deep, eot',work:'yes',transport:'car',dbs:'yes',start:'now',why:"Professional cleaner for 3 years. Love working with quality-focused companies.",fiveStar:'Every surface spotless, client walks in smiling.',extra:'',source:'Facebook',qualified:true,status:'qualified'},
+    {id:2,date:'14/04/2025',fname:'Amara',lname:'Osei',phone:'07798765432',email:'amara.o@email.com',location:'Watford',days:'5+ days',experience:'domestic',services:'regular, airbnb',work:'yes',transport:'public',dbs:'yes',start:'week',why:'Want consistent work with a team that values reliability.',fiveStar:'Attention to every corner, fresh smell, organised.',extra:'Available weekends.',source:'Instagram',qualified:true,status:'new'},
+    {id:3,date:'13/04/2025',fname:'James',lname:'Kowalski',phone:'07654321098',email:'james.k@email.com',location:'St Albans',days:'3-4 days',experience:'pro',services:'regular, commercial',work:'yes',transport:'car',dbs:'yes',start:'now',why:'Looking for stable agency work.',fiveStar:'Professional standard, client satisfaction first.',extra:'',source:'Indeed',qualified:true,status:'booked'},
+    {id:4,date:'13/04/2025',fname:'Priya',lname:'Sharma',phone:'07811223344',email:'priya.s@email.com',location:'Hemel Hempstead',days:'1-2 days',experience:'none',services:'regular',work:'no',transport:'car',dbs:'yes',start:'2weeks',why:'Looking for new opportunities.',fiveStar:'Clean and tidy.',extra:'',source:'Gumtree',qualified:false,status:'rejected'},
+  ];
+}
+
+// ══ URL ROUTING ════════════════════════
+if(window.location.hash==='#admin') {
+  document.getElementById('main-nav').style.display='none';
+  goTo('s-admin');
+}
+</script>
+</body>
+</html>
